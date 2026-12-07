@@ -1,0 +1,1497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Kaki Lalitha Devi | Student Portfolio</title>
+
+    <!-- =====================================
+         CSS STYLING
+    ====================================== -->
+
+    <style>
+
+        /* 1. General Styling */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            color: #111111;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 32px;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        .container {
+            width: min(1000px, 92%);
+            margin: auto;
+        }
+
+
+        /* 2. Navigation Bar */
+
+        header {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            border-bottom: 1px solid #dddddd;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 65px;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 16px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        #menu {
+            display: none;
+        }
+
+
+        /* 3. Section Styling */
+
+        section {
+            padding: 32px 0;
+            border-bottom: 1px solid #dddddd;
+        }
+
+
+        /* 4. Home Section */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 180px;
+            gap: 35px;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .subtitle {
+            font-size: 17px;
+        }
+
+        .portrait {
+            width: 180px;
+            height: 220px;
+            object-fit: cover;
+            border: 1px solid #dddddd;
+        }
+
+        .placeholder {
+            width: 180px;
+            height: 220px;
+            border: 1px solid #dddddd;
+            display: grid;
+            place-items: center;
+            font-size: 32px;
+        }
+
+
+        /* 5. Buttons */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn,
+        button {
+            display: inline-block;
+            background: #ffffff;
+            color: #111111;
+            border: 1px solid #111111;
+            border-radius: 4px;
+            padding: 8px 15px;
+            font: 14px Arial;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover,
+        button:hover {
+            background: #f2f2f2;
+        }
+
+
+        /* 6. Grid and Cards */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            padding: 18px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* 7. Education Section */
+
+        .education {
+            display: grid;
+            grid-template-columns: 115px 1fr 95px;
+            gap: 16px;
+            padding: 15px 0;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .education:last-child {
+            border: 0;
+        }
+
+        .education p {
+            margin: 0;
+        }
+
+        .grade {
+            text-align: right;
+            font-weight: bold;
+        }
+
+
+        /* 8. Skills and Interest Tags */
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 14px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+
+        /* 9. Research Performance */
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .metric {
+            border: 1px solid #dddddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 22px;
+        }
+
+
+        /* 10. Research Table */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #dddddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+
+        /* 11. Contact Section */
+
+        .contact a {
+            overflow-wrap: anywhere;
+        }
+
+        #status {
+            font-size: 13px;
+        }
+
+
+        /* 12. Footer */
+
+        footer {
+            padding: 22px 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        #top {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+        }
+
+
+        /* 13. Accessibility */
+
+        [hidden] {
+            display: none !important;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #111111;
+            outline-offset: 3px;
+        }
+
+
+        /* 14. Tablet Responsive Design */
+
+        @media (max-width: 850px) {
+
+            #menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid #dddddd;
+                padding: 16px 4%;
+            }
+
+            nav ul.open {
+                display: flex;
+                flex-direction: column;
+            }
+
+        }
+
+
+        /* 15. Mobile Responsive Design */
+
+        @media (max-width: 600px) {
+
+            .hero,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                gap: 20px;
+            }
+
+            .education {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .grade {
+                text-align: left;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 25px 0;
+            }
+
+        }
+
+
+        /* 16. Reduced Motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+
+
+        /* 17. Print Layout */
+
+        @media print {
+
+            header,
+            button,
+            .actions,
+            #top {
+                display: none !important;
+            }
+
+            section {
+                padding: 15px 0;
+            }
+
+            .card {
+                break-inside: avoid;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         SECTION 1: NAVIGATION BAR
+    ====================================== -->
+
+    <header>
+
+        <nav class="container">
+
+            <a class="brand" href="#home">
+                Lalitha Devi
+            </a>
+
+            <button id="menu"
+                    aria-controls="links"
+                    aria-expanded="false">
+
+                Menu
+
+            </button>
+
+            <ul id="links">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#education">Education</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#credentials">Certifications</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <!-- =====================================
+             SECTION 2: HOME
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div>
+
+                <h1>Kaki Lalitha Devi</h1>
+
+                <p class="subtitle">
+
+                    M.Tech Avionics Student |
+                    B.Tech CSE Graduate
+
+                </p>
+
+                <p>
+
+                    Interested in machine learning,
+                    data science, programming, research
+                    and computer science education.
+
+                </p>
+
+                <p>Andhra Pradesh, India</p>
+
+                <div class="actions">
+
+                    <a class="btn"
+                       href="Resume.pdf"
+                       download>
+
+                        Download Resume
+
+                    </a>
+
+                    <a class="btn" href="#projects">
+
+                        View Projects
+
+                    </a>
+
+                    <a class="btn" href="#contact">
+
+                        Contact Me
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <img class="portrait"
+                     id="photo"
+                     src="Photo.jpeg"
+                     alt="Kaki Lalitha Devi">
+
+                <div class="placeholder"
+                     id="fallback"
+                     hidden>
+
+                    LD
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 3: ABOUT ME
+        ====================================== -->
+
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <p>
+
+                I am pursuing my M.Tech in Avionics
+                at JNTU Kakinada and completed my
+                B.Tech in Computer Science Engineering.
+
+                My academic interests include machine
+                learning, data science and physiological
+                signal analysis.
+
+                I enjoy applying programming and analytical
+                techniques to practical problems and aspire
+                to contribute to research, technology
+                and education.
+
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 4: EDUCATION
+        ====================================== -->
+
+        <section id="education">
+
+            <h2>Education</h2>
+
+
+            <!-- M.Tech -->
+
+            <div class="education">
+
+                <span>2024 – Present</span>
+
+                <div>
+
+                    <h3>M.Tech – Avionics</h3>
+
+                    <p>
+
+                        Jawaharlal Nehru Technological
+                        University, Kakinada
+
+                    </p>
+
+                </div>
+
+                <span class="grade">
+
+                    8.37 CGPA
+
+                </span>
+
+            </div>
+
+
+            <!-- B.Tech -->
+
+            <div class="education">
+
+                <span>2020 – 2024</span>
+
+                <div>
+
+                    <h3>
+
+                        B.Tech – Computer Science Engineering
+
+                    </h3>
+
+                    <p>
+
+                        Pydah College of Engineering, Kakinada
+
+                    </p>
+
+                </div>
+
+                <span class="grade">
+
+                    7.75 CGPA
+
+                </span>
+
+            </div>
+
+
+            <!-- Intermediate -->
+
+            <div class="education">
+
+                <span>2018 – 2020</span>
+
+                <div>
+
+                    <h3>Intermediate – MPC</h3>
+
+                    <p>
+
+                        A.S. Government Junior College, Kakinada
+
+                    </p>
+
+                </div>
+
+                <span class="grade">
+
+                    8.38 CGPA
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 5: PROJECTS AND RESEARCH
+        ====================================== -->
+
+        <section id="projects">
+
+            <h2>Academic Projects & Research</h2>
+
+
+            <!-- Project 1 -->
+
+            <article class="card">
+
+                <h3>
+
+                    EEG-Based Mental Stress Detection
+                    Using Machine Learning and Deep
+                    Learning Techniques
+
+                </h3>
+
+                <p>
+
+                    Developed a classification framework
+                    using the SAM-40 EEG dataset, with
+                    signal preprocessing, feature extraction,
+                    feature selection and model comparison.
+
+                </p>
+
+                <ul>
+
+                    <li>
+
+                        Analyzed EEG recordings from
+                        40 participants across 32 channels.
+
+                    </li>
+
+                    <li>
+
+                        Extracted 512 features and selected
+                        150 using Mutual Information.
+
+                    </li>
+
+                    <li>
+
+                        Compared KNN, SVM, MLP and LightGBM.
+
+                    </li>
+
+                    <li>
+
+                        Conducted LOSO cross-validation
+                        and McNemar’s statistical testing.
+
+                    </li>
+
+                </ul>
+
+
+                <!-- Research Performance -->
+
+                <div class="metrics">
+
+                    <div class="metric">
+
+                        <strong>91%</strong>
+
+                        Accuracy
+
+                    </div>
+
+                    <div class="metric">
+
+                        <strong>87.9%</strong>
+
+                        Sensitivity
+
+                    </div>
+
+                    <div class="metric">
+
+                        <strong>93.2%</strong>
+
+                        Specificity
+
+                    </div>
+
+                </div>
+
+                <p>
+
+                    Reported LightGBM results from the
+                    80/20 experimental evaluation.
+
+                </p>
+
+
+                <!-- Model Comparison Table -->
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Model</th>
+
+                            <th>Accuracy</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>KNN</td>
+
+                            <td>82%</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>SVM</td>
+
+                            <td>83%</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>MLP</td>
+
+                            <td>80%</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>LightGBM</td>
+
+                            <td>91%</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </article>
+
+
+            <!-- Project 2 -->
+
+            <article class="card"
+                     style="margin-top: 16px;">
+
+                <h3>
+
+                    Detecting Human Stress Patterns
+                    Through Sleep Data Analysis
+
+                </h3>
+
+                <p>
+
+                    Explored sleep-related physiological
+                    data using preprocessing, feature
+                    engineering and predictive modeling
+                    to identify stress patterns.
+
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">Python</span>
+
+                    <span class="tag">Data Science</span>
+
+                    <span class="tag">Predictive Modeling</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- GitHub Repositories -->
+
+            <div class="actions">
+
+                <a class="btn"
+                   href="https://github.com/Lalithadevi-BRS-07?tab=repositories"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    View GitHub Repositories
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 6: TECHNICAL SKILLS
+        ====================================== -->
+
+        <section id="skills">
+
+            <h2>Technical Skills</h2>
+
+            <div class="grid">
+
+
+                <!-- Programming -->
+
+                <article class="card">
+
+                    <h3>Programming & Databases</h3>
+
+                    <p>
+
+                        Python, Java, RDBMS
+
+                    </p>
+
+                </article>
+
+
+                <!-- Machine Learning -->
+
+                <article class="card">
+
+                    <h3>Machine Learning</h3>
+
+                    <p>
+
+                        KNN, SVM, MLP, LightGBM,
+                        model evaluation and
+                        hyperparameter tuning.
+
+                    </p>
+
+                </article>
+
+
+                <!-- Data Science -->
+
+                <article class="card">
+
+                    <h3>Data Science</h3>
+
+                    <p>
+
+                        Data preprocessing, feature extraction,
+                        feature selection, predictive modeling,
+                        EEG and ECG analysis.
+
+                    </p>
+
+                </article>
+
+
+                <!-- Tools -->
+
+                <article class="card">
+
+                    <h3>Tools & Technologies</h3>
+
+                    <p>
+
+                        MATLAB, Simulink, NI LabVIEW,
+                        Google Colab, VS Code, PyCharm.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 7: CERTIFICATIONS & INTERNSHIP
+        ====================================== -->
+
+        <section id="credentials">
+
+            <h2>Certifications & Internship</h2>
+
+            <div class="grid">
+
+
+                <!-- Certification -->
+
+                <article class="card">
+
+                    <h3>
+
+                        Certified LabVIEW Associate
+                        Developer (CLAD)
+
+                    </h3>
+
+                    <p>
+
+                        Professional certification in
+                        LabVIEW graphical programming.
+
+                    </p>
+
+                </article>
+
+
+                <!-- Internship -->
+
+                <article class="card">
+
+                    <h3>Java Full Stack Internship</h3>
+
+                    <p>KodNest</p>
+
+                    <p>
+
+                        Certificate date: 04 May 2024
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 8: TEACHING INTERESTS
+        ====================================== -->
+
+        <section id="teaching">
+
+            <h2>Teaching Interests</h2>
+
+            <p>
+
+                I am interested in explaining computer
+                science concepts through practical examples,
+                programming demonstrations and clear
+                explanations.
+
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">Java</span>
+
+                <span class="tag">Artificial Intelligence</span>
+
+                <span class="tag">Machine Learning</span>
+
+                <span class="tag">Data Science</span>
+
+                <span class="tag">Cryptography</span>
+
+                <span class="tag">Information Security</span>
+
+            </div>
+
+            <h3 style="margin-top: 18px;">
+
+                Teaching Demonstration
+
+            </h3>
+
+            <p>
+
+                Prepared degree-level teaching material
+                on cryptography fundamentals, encryption
+                techniques and real-world applications.
+
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 9: PROFESSIONAL STRENGTHS
+        ====================================== -->
+
+        <section id="strengths">
+
+            <h2>Professional Strengths</h2>
+
+            <div class="tags">
+
+                <span class="tag">
+
+                    Analytical problem-solving
+
+                </span>
+
+                <span class="tag">
+
+                    Interdisciplinary learning
+
+                </span>
+
+                <span class="tag">
+
+                    Research-oriented approach
+
+                </span>
+
+                <span class="tag">
+
+                    Programming
+
+                </span>
+
+                <span class="tag">
+
+                    Teaching orientation
+
+                </span>
+
+                <span class="tag">
+
+                    Continuous learning
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 10: INTERESTS AND LANGUAGES
+        ====================================== -->
+
+        <section id="interests">
+
+            <h2>Research Interests & Languages</h2>
+
+            <div class="grid">
+
+                <div>
+
+                    <h3>Research Interests</h3>
+
+                    <p>
+
+                        Machine learning, data science,
+                        biosignal analysis, information
+                        security, avionics and computer
+                        science education.
+
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Languages</h3>
+
+                    <p>English and Telugu</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 11: CAREER OBJECTIVES
+        ====================================== -->
+
+        <section id="career">
+
+            <h2>Career Objectives</h2>
+
+            <p>
+
+                Open to suitable entry-level academic,
+                research and technical opportunities.
+
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+
+                    Assistant Professor
+
+                </span>
+
+                <span class="tag">
+
+                    Teaching Assistant
+
+                </span>
+
+                <span class="tag">
+
+                    Research Associate
+
+                </span>
+
+                <span class="tag">
+
+                    Data Analyst
+
+                </span>
+
+                <span class="tag">
+
+                    Machine Learning
+
+                </span>
+
+                <span class="tag">
+
+                    Software Development
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION 12: CONTACT INFORMATION
+        ====================================== -->
+
+        <section id="contact" class="contact">
+
+            <h2>Contact Me</h2>
+
+
+            <!-- Email -->
+
+            <p>
+
+                <strong>Email:</strong>
+
+                <a href="mailto:kakilalithadevi@gmail.com">
+
+                    kakilalithadevi@gmail.com
+
+                </a>
+
+            </p>
+
+
+            <!-- Phone Number -->
+
+            <p>
+
+                <strong>Phone:</strong>
+
+                <a href="tel:+919030930219">
+
+                    +91 9030930219
+
+                </a>
+
+            </p>
+
+
+            <!-- GitHub -->
+
+            <p>
+
+                <strong>GitHub:</strong>
+
+                <a href="https://github.com/Lalithadevi-BRS-07"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Lalithadevi-BRS-07
+
+                </a>
+
+            </p>
+
+
+            <!-- LinkedIn -->
+
+            <p>
+
+                <strong>LinkedIn:</strong>
+
+                <a href="https://www.linkedin.com/in/kaki-lalithadevi-b875672a5/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Kaki Lalitha Devi
+
+                </a>
+
+            </p>
+
+
+            <!-- Contact Buttons -->
+
+            <div class="actions">
+
+                <button id="copy">
+
+                    Copy Email
+
+                </button>
+
+                <button id="print">
+
+                    Print Portfolio
+
+                </button>
+
+                <a class="btn"
+                   href="resume.pdf"
+                   download>
+
+                    Download Resume
+
+                </a>
+
+            </div>
+
+            <p id="status" role="status"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         SECTION 13: FOOTER
+    ====================================== -->
+
+    <footer>
+
+        &copy; <span id="year"></span>
+
+        Kaki Lalitha Devi | Student Portfolio
+
+    </footer>
+
+
+    <!-- Back to Top Button -->
+
+    <button id="top"
+            hidden
+            aria-label="Back to top">
+
+        ↑
+
+    </button>
+
+
+    <!-- =====================================
+         JAVASCRIPT FUNCTIONALITY
+    ====================================== -->
+
+    <script>
+
+        /* 1. Mobile Navigation */
+
+        const menu = document.getElementById("menu");
+
+        const links = document.getElementById("links");
+
+        function closeMenu() {
+
+            links.classList.remove("open");
+
+            menu.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+        menu.onclick = () => {
+
+            menu.setAttribute(
+                "aria-expanded",
+                String(links.classList.toggle("open"))
+            );
+
+        };
+
+        links.querySelectorAll("a").forEach(a => {
+
+            a.addEventListener("click", closeMenu);
+
+        });
+
+        document.addEventListener("keydown", e => {
+
+            if (e.key === "Escape") {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        /* 2. Profile Image Fallback */
+
+        const photo = document.getElementById("photo");
+
+        function fallback() {
+
+            photo.hidden = true;
+
+            document.getElementById("fallback").hidden = false;
+
+        }
+
+        photo.addEventListener("error", fallback);
+
+        if (photo.complete && !photo.naturalWidth) {
+
+            fallback();
+
+        }
+
+
+        /* 3. Copy Email Address */
+
+        document.getElementById("copy").onclick = async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(
+                    "kakilalithadevi@gmail.com"
+                );
+
+                document.getElementById("status").textContent =
+                    "Email copied.";
+
+            } catch {
+
+                document.getElementById("status").textContent =
+                    "Please copy the email address manually.";
+
+            }
+
+        };
+
+
+        /* 4. Print Portfolio */
+
+        document.getElementById("print").onclick = () => {
+
+            window.print();
+
+        };
+
+
+        /* 5. Automatic Copyright Year */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        /* 6. Back to Top Button */
+
+        const topButton = document.getElementById("top");
+
+        window.addEventListener("scroll", () => {
+
+            topButton.hidden = window.scrollY < 400;
+
+        }, { passive: true });
+
+        topButton.onclick = () => {
+
+            window.scrollTo({
+
+                top: 0
+
+            });
+
+        };
+
+    </script>
+
+</body>
+
+</html>
